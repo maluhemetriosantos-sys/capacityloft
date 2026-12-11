@@ -15,7 +15,7 @@ document.querySelectorAll('.rv').forEach((el,i)=>{el.style.setProperty('--d',(i%
 const track=document.getElementById('track');if(track){
   const bar=track.parentElement.querySelector('.tabs');
   const ar=document.createElement('div');ar.className='arrows';
-  ar.innerHTML='<button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Seguinte">→</button>';bar.appendChild(ar);
+  ar.innerHTML='<button id="prev" aria-label="Anterior"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Seguinte"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';bar.appendChild(ar);
   const step=()=>track.querySelector('.pc').offsetWidth+18;
   ar.querySelector('#next').onclick=()=>track.scrollBy({left:step()});
   ar.querySelector('#prev').onclick=()=>track.scrollBy({left:-step()});
