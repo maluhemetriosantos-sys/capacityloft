@@ -42,7 +42,7 @@ const sv=[...document.querySelectorAll('.s')];sv.forEach(s=>s.addEventListener('
   (function f(){x.clearRect(0,0,w,h);P.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
     const dm=Math.hypot(p.x-m.x,p.y-m.y);if(dm<140){p.x+=(p.x-m.x)*.01;p.y+=(p.y-m.y)*.01}
     x.fillStyle='rgba(176,178,181,.8)';x.beginPath();x.arc(p.x,p.y,1.8,0,7);x.fill();
-    for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){x.strokeStyle=`rgba(125,140,255,${.28*(1-d/120)})`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});
+    for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){x.strokeStyle=`rgba(116,196,221,${.28*(1-d/120)})`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});
     requestAnimationFrame(f)})()})();
 
 // esfera: bloqueia o scroll na home até rodar 180°, depois gira com o scroll (movimento suavizado)
