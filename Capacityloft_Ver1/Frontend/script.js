@@ -15,7 +15,7 @@ document.querySelectorAll('.rv').forEach((el,i)=>{el.style.setProperty('--d',(i%
 const track=document.getElementById('track');if(track){
   const bar=track.parentElement.querySelector('.tabs');
   const ar=document.createElement('div');ar.className='arrows';
-  ar.innerHTML='<button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Seguinte">→</button>';bar.appendChild(ar);
+  ar.innerHTML='<button id="prev" aria-label="Anterior"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Seguinte"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';bar.appendChild(ar);
   const step=()=>track.querySelector('.pc').offsetWidth+18;
   ar.querySelector('#next').onclick=()=>track.scrollBy({left:step()});
   ar.querySelector('#prev').onclick=()=>track.scrollBy({left:-step()});
@@ -48,7 +48,10 @@ const sv=[...document.querySelectorAll('.s')];sv.forEach(s=>s.addEventListener('
 // esfera: bloqueia o scroll na home até rodar 180°, depois gira com o scroll (movimento suavizado)
 (function(){const v=document.querySelector('.visual');if(!v)return;
   const root=document.documentElement,MAX=180;let target=0,cur=0,raf=0,ready=false,base0=0,lock=!matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const draw=()=>{cur+=(target-cur)*.07;if(Math.abs(target-cur)<.05)cur=target;v.style.setProperty('--rot',cur.toFixed(2));raf=cur===target?0:requestAnimationFrame(draw)};
+  // roda os anéis diretamente (só transform, sem recalcular estilos) e suaviza pelo tempo: igual a 60 ou 120 Hz
+  const rings=[...v.querySelectorAll('.ring')],speed=[1,-1.6,2.4];let prev=0;
+  const paint=()=>rings.forEach((r,i)=>{r.style.transform='rotate('+(cur*speed[i]).toFixed(2)+'deg)'});
+  const draw=t=>{const dt=prev?Math.min(64,t-prev):16.7;prev=t;cur+=(target-cur)*(1-Math.pow(.93,dt/16.7));if(Math.abs(target-cur)<.05)cur=target;paint();if(cur===target){raf=0;prev=0}else raf=requestAnimationFrame(draw)};
   const go=()=>{if(!raf)raf=requestAnimationFrame(draw)};
   if(lock){history.scrollRestoration='manual';root.classList.add('locked');
     const hero=document.querySelector('.hero');base0=Math.max(0,hero.offsetTop-20);scrollTo({top:base0,behavior:'smooth'});
@@ -59,7 +62,7 @@ const sv=[...document.querySelectorAll('.s')];sv.forEach(s=>s.addEventListener('
     let y0=0;addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
     addEventListener('touchmove',e=>{const y=e.touches[0].clientY;if(!lock&&!relock(y0-y)){y0=y;return}e.preventDefault();if(!ready)return;add((y0-y)*1.2);y0=y},{passive:false});
     addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select,button,a'))return;const k={ArrowDown:40,PageDown:120,' ':120,End:240,ArrowUp:-40,PageUp:-120,Home:-240}[e.key];if(k===undefined||!ready)return;if(!lock&&!relock(k))return;e.preventDefault();add(k)});
-  }else{target=cur=MAX;v.style.setProperty('--rot',MAX)}
+  }else{target=cur=MAX;paint()}
   addEventListener('scroll',()=>{if(lock)return;target=MAX+Math.max(0,scrollY-base0)*.35;go()},{passive:true});
 })();
 

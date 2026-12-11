@@ -44,7 +44,7 @@ header{position:sticky;top:12px;z-index:50;margin:12px auto 0;max-width:none;pad
 /* HERO */
 .hero{--vs:min(620px,88vw);background:var(--prime);color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;min-height:calc(var(--vs) + 40px);padding:clamp(48px,7vw,96px) clamp(20px,5vw,72px)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
-.hero>.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 12s ease-in-out infinite}
+.hero>.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 12s ease-in-out infinite;will-change:transform}
 .orb.a{width:380px;height:380px;background:var(--grey);opacity:.3;right:-80px;top:-80px}
 .orb.b{width:260px;height:260px;background:var(--warm);right:25%;bottom:-120px;animation-delay:-4s;opacity:.35}
 @keyframes float{50%{transform:translate(-30px,40px) scale(1.1)}}
@@ -55,9 +55,9 @@ header{position:sticky;top:12px;z-index:50;margin:12px auto 0;max-width:none;pad
 .hero p{max-width:620px;margin:0 auto 32px;color:rgba(255,255,255,.8);font-size:1.08rem}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .hero>.visual{position:absolute;left:50%;bottom:0;width:var(--vs);aspect-ratio:1;transform:translate(-50%,28%);z-index:1;pointer-events:none}
-.visual .ring{position:absolute;inset:0;border:1px dashed rgba(255,255,255,.25);border-radius:50%;transform:rotate(calc(var(--rot,0)*1deg))}
-.visual .ring.r2{inset:14%;border-color:rgba(176,178,181,.5);transform:rotate(calc(var(--rot,0)*-1.6deg))}
-.visual .ring.r3{inset:28%;border:1px solid rgba(255,255,255,.4);transform:rotate(calc(var(--rot,0)*2.4deg))}
+.visual .ring{position:absolute;inset:0;border:1px dashed rgba(255,255,255,.25);border-radius:50%;will-change:transform}
+.visual .ring.r2{inset:14%;border-color:rgba(176,178,181,.5)}
+.visual .ring.r3{inset:28%;border:1px solid rgba(255,255,255,.4)}
 .visual .ring span{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--green);top:-7px;left:50%;box-shadow:0 0 20px var(--green)}
 .r2 span{background:var(--warm)!important;box-shadow:0 0 20px var(--warm)!important}.r3 span{background:var(--grey)!important;box-shadow:0 0 20px var(--grey)!important}
 .visual .core{opacity:.4;position:absolute;inset:40%;border-radius:50%;background:radial-gradient(circle,#fff,var(--blue));display:grid;place-items:center;font:700 1.1rem Sora;color:var(--prime);box-shadow:0 0 80px var(--grey);animation:pulse2 3s ease-in-out infinite}
@@ -68,10 +68,8 @@ header{position:sticky;top:12px;z-index:50;margin:12px auto 0;max-width:none;pad
 
 /* FEATURES */
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:var(--white);border-radius:var(--r);padding:24px}
-.feat{display:flex;gap:16px;align-items:center;padding:12px;border-radius:20px;transition:background .3s,transform .3s var(--ease)}
-.feat:hover{background:var(--warm);transform:translateY(-3px)}
-.ico{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;color:#fff;transition:transform .5s var(--ease)}
-.feat:hover .ico{transform:rotate(360deg)}
+.feat{display:flex;gap:16px;align-items:center;padding:12px;border-radius:20px}
+.ico{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;color:#fff}
 .feat h3{font-size:1.05rem}.feat p{font-size:.88rem;color:rgba(38,92,116,.72)}
 
 /* TABS CAROUSEL */
@@ -80,14 +78,14 @@ header{position:sticky;top:12px;z-index:50;margin:12px auto 0;max-width:none;pad
 .pills button{border:0;background:none;padding:10px 22px;border-radius:999px;font:600 .88rem Sora;color:var(--prime);cursor:pointer;transition:.3s}
 .pills button.on{background:var(--prime);color:#fff}
 .arrows{display:flex;gap:8px}
-.arrows button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--prime);background:none;color:var(--prime);cursor:pointer;font-size:1.1rem;transition:.3s}
-.arrows button:hover{background:var(--black);color:#fff;border-color:var(--black)}
+.arrows button{width:44px;height:44px;border:0;background:none;color:var(--prime);cursor:pointer;display:grid;place-items:center}
+.arrows button:hover{color:#2c9ca8}
 /* o carrossel sai até às bordas do cartão (compensa o padding do .card) */
-.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;margin-inline:calc(-1*clamp(24px,4vw,56px));padding-inline:clamp(24px,4vw,56px);scroll-padding-inline:clamp(24px,4vw,56px)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;gap:18px}
 .track::-webkit-scrollbar{display:none}
 .track::-webkit-scrollbar{display:none}
-.pc{flex:0 0 min(340px,78vw);margin-right:18px;scroll-snap-align:start;background:var(--warm);border-radius:22px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s}
-.pc:hover{transform:translateY(-8px);box-shadow:0 24px 50px -20px rgba(38,92,116,.4)}
+.pc{flex:0 0 calc((100% - 54px)/4);scroll-snap-align:start;border:1px solid transparent;background:linear-gradient(var(--warm),var(--warm)) padding-box,linear-gradient(135deg,var(--prime),var(--black)) border-box;border-radius:22px;overflow:hidden}
+@media(max-width:1200px){.pc{flex-basis:calc((100% - 36px)/3)}}
 .pc .img{height:190px;display:grid;place-items:center;font-size:3.2rem;color:#fff;position:relative;overflow:hidden}
 .pc .img span{position:relative;z-index:1}
 .pc .body{padding:20px}
@@ -257,10 +255,8 @@ footer .flogo img{height:56px}
 
 .bh{text-align:center;margin-bottom:36px}.bh i{display:block;height:2px;background:var(--grey);opacity:.5;margin:14px auto 0;width:min(320px,60%)}.bh i.s2{width:min(200px,40%);margin-top:8px}
 .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-.bt{grid-column:span 5;min-height:320px;border-radius:22px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;transition:transform .4s var(--ease),box-shadow .4s}
-.bt:nth-child(4n+1),.bt:nth-child(4n+4){grid-column:span 7}
+.bt{grid-column:span 6;min-height:320px;border-radius:22px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
 .bt:last-child:nth-child(odd){grid-column:span 12}
-.bt:hover{transform:translateY(-6px);box-shadow:0 24px 50px -20px rgba(38,92,116,.5)}
 .bt .ic{font-size:2.6rem;line-height:1}
 .bt .tg{display:inline-block;font:600 .72rem Sora;text-transform:uppercase;letter-spacing:.12em;opacity:.8;margin-bottom:8px}
 .bt h3{font-size:1.6rem;margin-bottom:8px}.bt p{font-size:.93rem;opacity:.88;max-width:440px}
@@ -346,7 +342,6 @@ main.wrap>.features{position:relative;z-index:3;margin-top:-84px;border-radius:4
 .cb-no:hover,.cb-yes:hover{transform:translateY(-2px)}
 @keyframes cbin{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 
-.ico[style*="--grey"]{color:var(--prime)}
 
 /* Fundo atrás da faixa de destaques: degradê do azul do hero até ao creme da página.
    O branco passa para ::after para o degradê (::before) ficar por baixo dele, só visível nos cantos e nas laterais. */
