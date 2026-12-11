@@ -361,7 +361,7 @@ main.wrap>.features::after{inset:0;background:var(--white);border-radius:inherit
    contorno e, em mobile, menu de ecrã inteiro com burger de duas linhas. (Sem PT/EN: este site
    só tem português.) Cores da paleta do próprio site. */
 header{top:0;margin:0;padding:0}
-.nav{background:var(--warm);backdrop-filter:none;border:0;border-bottom:1px solid transparent;border-radius:0;
+.nav{background:#ffffff;backdrop-filter:none;border:0;border-bottom:1px solid transparent;border-radius:0;
   padding:10px clamp(20px,5vw,80px);box-shadow:none!important}
 .links{align-items:center;gap:clamp(20px,3vw,44px);font-size:.95rem;font-weight:400}
 .links a{padding:6px 0}
