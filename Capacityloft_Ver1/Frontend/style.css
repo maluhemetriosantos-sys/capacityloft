@@ -242,7 +242,7 @@ footer .logo{color:#fff}
 .cta-band{background:var(--black);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .cta-band h2{font-size:clamp(1.6rem,3vw,2.3rem);max-width:560px}
 .cta-band .btn{background:var(--warm);color:var(--black)}.cta-band .btn:hover{background:#fff}
-html{scrollbar-gutter:stable}html.locked{overflow:hidden}
+html.locked{overflow:hidden}
 header{transition:transform .6s cubic-bezier(.2,.7,.2,1)}header.away{transform:translateY(-160%)}
 .hero{--vs:min(calc(100svh + 200px),125vw,1700px);min-height:calc(100svh - 40px);padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(36px,5vw,64px)}
 .totop{position:fixed;right:24px;bottom:24px;z-index:60;width:52px;height:52px;border-radius:50%;border:0;background:var(--prime);color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:0 12px 30px -8px rgba(0,8,93,.6);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .4s,transform .4s var(--ease),background .3s}
